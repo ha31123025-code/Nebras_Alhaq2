@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nebras Alhaq Logistics</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Noto+Sans+Arabic:wght@300;400;700&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+/* الخط الافتراضي (للعربية) */
+body { margin:0; font-family:'Cairo', sans-serif; background:#f5f7fa; transition: all 0.3s ease; }
+
+/* تغيير الخط تلقائياً عند اختيار الكردية السورانية */
+html[lang="ckb"] body,
+html[lang="ckb"] select,
+html[lang="ckb"] input,
+html[lang="ckb"] textarea,
+html[lang="ckb"] button {
+    font-family: 'Noto Sans Arabic', Tahoma, sans-serif;
+}
+
+/* تغيير الخط تلقائياً عند اختيار الكردية الكرمانجية أو الإنجليزية */
+html[lang="ku"] body, html[lang="en"] body,
+html[lang="ku"] select, html[lang="en"] select,
+html[lang="ku"] input, html[lang="en"] input,
+html[lang="ku"] textarea, html[lang="en"] textarea,
+html[lang="ku"] button, html[lang="en"] button {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Language Switcher */
+.lang-switcher {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+.lang-switcher select {
+    appearance: none;
+    background: #ff3c00;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-family: inherit; /* يأخذ نفس خط اللغة المحددة */
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    outline: none;
+}
+.lang-switcher select:hover {
+    background: #e63500;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #0f4c6e, #ff3c00);
+    padding: 25px 20px 15px;
+    text-align: center;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+header img {
+    width: 180px;
+    padding: 10px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: zoomIn 1.2s ease;
+    transition: 0.3s;
+}
+
+header img:hover {
+    transform: scale(1.05);
+}
+
+/* Nav */
+nav {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 18px;
+    background: linear-gradient(135deg, #0f4c6e, #ff3c00);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    margin-top: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: white;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+}
+
+/* HERO */
+.hero {
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #0f4c6e, #ff3c00);
+    background-blend-mode: overlay;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    padding: 20px; 
+    overflow: hidden; 
+}
+
+.hero h1 { font-size: 42px; margin-bottom: 10px; }
+.hero p { max-width: 800px; line-height: 1.8; font-size: 18px; }
+
+.btn {
+    background:#ff3c00;
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:20px;
+    font-weight: bold;
+    transition: 0.3s;
+    font-family: inherit; /* لتتغير حسب اللغة */
+}
+.btn:hover { background: #e63500; }
+
+.section { padding:50px 20px; text-align:center; }
+
+/* SERVICES */
+.services { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.card {
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:0.3s;
+    font-weight: bold;
+}
+.card:hover { transform:scale(1.05); }
+.details { display:none; margin-top:10px; font-size:14px; color:#555; font-weight: normal; }
+
+/* FORM */
+form { max-width:500px; margin:auto; display:flex; flex-direction:column; gap:10px; }
+input, textarea {
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #c48989;
+    font-family: inherit;
+}
+
+/* FOOTER & BUTTONS */
+footer {
+    background: linear-gradient(rgba(15,76,110,0.9), rgba(255,60,0,0.7)), url('/mnt/data/nebras  LOGO.jpg') center/300px no-repeat;
+    background-blend-mode: overlay;
+    color:white;
+    text-align:center;
+    padding:20px;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+}
+
+.whatsapp-btn, .tiktok-btn, .map-btn {
+    display: inline-block;
+    color: white;
+    font-weight: bold;
+    padding: 15px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 18px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin: 10px 5px;
+    font-family: 'Poppins', sans-serif; /* جعل الأزرار دائما باللاتيني لأن أسماءها إنجليزية */
+}
+
+.whatsapp-btn { background-color: #25D366; }
+.whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+.tiktok-btn { background-color: #010101; color: #FF0050; }
+.tiktok-btn:hover { transform: scale(1.1); box-shadow: 0 5px 15px rgba(255,0,80,0.4); }
+
+.map-btn { background-color: #4285F4; }
+.map-btn:hover { transform: scale(1.1); box-shadow: 0 5px 15px rgba(66,133,244,0.4); }
+
+/* ANIMATIONS */
+@keyframes fadeIn {from{opacity:0} to{opacity:1}}
+@keyframes zoomIn {from{transform:scale(0.5)} to{transform:scale(1)}}
+
+</style>
+</head>
+
+<body>
+
+<div class="lang-switcher" id="langSwitcherContainer">
+    <select id="langSelect" onchange="changeLang(this.value)">
+        <option value="ar">العربية</option>
+        <option value="ckb">کوردی (سۆرانی)</option>
+        <option value="ku">Kurdî (Kurmancî)</option>
+        <option value="en">English</option>
+    </select>
+</div>
+
+<header>
+    <img src="nebras  LOGO.png" alt="Logo">
+</header>
+
+<nav>
+    <a href="#services" data-i18n="nav_services">الخدمات</a>
+    <a href="#quote" data-i18n="nav_quote">طلب شحن</a>
+    <a href="#contact" data-i18n="nav_contact">تواصل</a>
+</nav>
+
+<section class="hero">
+    <h1 data-i18n="hero_title">NEBRAS ALHAQ - The Fastest</h1>
+    <p data-i18n="hero_desc">
+        مع NEBRAS ALHAQ، الشحن بين العراق وسوريا وإيران أصبح أسرع وأسهل وأكثر أماناً.
+        نقدّم لك خدمات نقل متكاملة تلبي احتياجات الأفراد والشركات، من استلام الشحنة من موقعك إلى تسليمها بدقة وفي الوقت المحدد، مع متابعة مستمرة وحرص كامل على سلامة بضائعك.
+        نحن نربط بين هذه الدول بخبرة وثقة، ونختصر عليك المسافات والتعقيدات لتصل شحنتك بأفضل جودة وأقل وقت ممكن.
+        اختَر السرعة… اختَر الأمان… اختَر NEBRAS ALHAQ.
+    </p>
+    <button class="btn" onclick="scrollToSection('quote')" data-i18n="hero_btn">اطلب الآن</button>
+</section>
+
+<section id="services" class="section">
+    <h2 data-i18n="services_title">خدماتنا</h2>
+    <div class="services">
+        <div class="card" onclick="toggle(this)">
+            <span data-i18n="syria_title">🚛 سوريا</span>
+            <div class="details" data-i18n="syria_desc">قامشلي - رقة - حسكة - جميع المحافظات</div>
+        </div>
+        <div class="card" onclick="toggle(this)">
+            <span data-i18n="iraq_title">🚛 العراق</span>
+            <div class="details" data-i18n="iraq_desc">أربيل - بغداد - الموصل - البصرة - جميع المحافظات</div>
+        </div>
+        <div class="card" onclick="toggle(this)">
+            <span data-i18n="iran_title">🚛 إيران</span>
+            <div class="details" data-i18n="iran_desc">طهران - تبريز - مشهد - جميع المحافظات</div>
+        </div>
+    </div>
+</section>
+
+<section id="quote" class="section">
+    <h2 data-i18n="quote_title">طلب عرض سعر</h2>
+    <form onsubmit="sendWhatsApp(event)">
+        <input type="text" id="name" data-i18n-placeholder="form_name" placeholder="الاسم" required>
+        <input type="text" id="phone" data-i18n-placeholder="form_phone" placeholder="رقم الهاتف" required>
+        <input type="text" id="in" data-i18n-placeholder="form_from" placeholder="من" required>
+        <input type="text" id="for" data-i18n-placeholder="form_to" placeholder="الى" required>
+        <input type="text" id="material" data-i18n-placeholder="form_material" placeholder="نوع المادة" required>
+        <input type="number" id="quantity" data-i18n-placeholder="form_qty" placeholder="الكمية" required>
+        <textarea id="details" data-i18n-placeholder="form_notes" placeholder="ملاحظات / تفاصيل الشحنة"></textarea>
+        <button class="btn" data-i18n="form_submit">إرسال</button>
+    </form>
+</section>
+
+<section id="contact" class="section">
+    <h2 data-i18n="contact_title">تواصل معنا</h2>
+    <div>
+        <a href="https://wa.me/9647510331639" target="_blank" class="whatsapp-btn">WhatsApp</a>
+        <a href="https://www.tiktok.com/@nebras.al.haq" target="_blank" class="tiktok-btn">TIK TOK</a>
+        <a href="https://maps.app.goo.gl/vrT2E6NQfG5fu6ot9" target="_blank" class="map-btn">Government warehouses Queer</a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2024 Nebras Alhaq</p>
+</footer>
+
+<script>
+// --- Translations Dictionary ---
+const translations = {
+    ar: {
+        nav_services: "الخدمات", nav_quote: "طلب شحن", nav_contact: "تواصل",
+        hero_title: "NEBRAS ALHAQ - الأسرع دائماً",
+        hero_desc: "مع NEBRAS ALHAQ، الشحن بين العراق وسوريا وإيران أصبح أسرع وأسهل وأكثر أماناً. نقدّم لك خدمات نقل متكاملة تلبي احتياجات الأفراد والشركات، من استلام الشحنة من موقعك إلى تسليمها بدقة وفي الوقت المحدد. اختَر السرعة… اختَر الأمان… اختَر NEBRAS ALHAQ.",
+        hero_btn: "اطلب الآن",
+        services_title: "خدماتنا",
+        syria_title: "🚛 سوريا", syria_desc: "قامشلي - رقة - حسكة - جميع المحافظات",
+        iraq_title: "🚛 العراق", iraq_desc: "أربيل - بغداد - الموصل - البصرة - جميع المحافظات",
+        iran_title: "🚛 إيران", iran_desc: "طهران - تبريز - مشهد - جميع المحافظات",
+        quote_title: "طلب عرض سعر",
+        form_name: "الاسم", form_phone: "رقم الهاتف", form_from: "من", form_to: "الى", form_material: "نوع المادة", form_qty: "الكمية", form_notes: "ملاحظات / تفاصيل الشحنة", form_submit: "إرسال",
+        contact_title: "تواصل معنا"
+    },
+    en: {
+        nav_services: "Services", nav_quote: "Shipping Request", nav_contact: "Contact Us",
+        hero_title: "NEBRAS ALHAQ - The Fastest",
+        hero_desc: "With NEBRAS ALHAQ, shipping between Iraq, Syria, and Iran is faster, easier, and safer. We provide integrated transport services for individuals and companies, from pickup to precise delivery. Choose speed... Choose safety... Choose NEBRAS ALHAQ.",
+        hero_btn: "Order Now",
+        services_title: "Our Services",
+        syria_title: "🚛 Syria", syria_desc: "Qamishli - Raqqa - Hasakah - All governorates",
+        iraq_title: "🚛 Iraq", iraq_desc: "Erbil - Baghdad - Mosul - Basra - All governorates",
+        iran_title: "🚛 Iran", iran_desc: "Tehran - Tabriz - Mashhad - All governorates",
+        quote_title: "Request a Quote",
+        form_name: "Name", form_phone: "Phone Number", form_from: "From", form_to: "To", form_material: "Material Type", form_qty: "Quantity", form_notes: "Notes / Shipment Details", form_submit: "Send",
+        contact_title: "Contact Us"
+    },
+    ckb: { 
+        nav_services: "خزمەتگوزارییەکانمان", nav_quote: "داواکاری بارکردن", nav_contact: "پەیوەندیکردن",
+        hero_title: "NEBRAS ALHAQ - هەمیشە خێراترین",
+        hero_desc: "لەگەڵ NEBRAS ALHAQ، بارکردن لە نێوان عێراق و سوریا و ئێران بووەتە خێراتر، ئاسانتر و پارێزراوتر. ئێمە خزمەتگوزارییەکی گشتگیری گواستنەوە پێشکەش دەکەین کە پێداویستییەکانی تاک و کۆمپانیاکان پڕدەکاتەوە، لە وەرگرتنی بارەکەت لە شوێنی خۆتەوە تا گەیاندنی بە دروستی و لە کاتی خۆیدا. خێرایی هەڵبژێرە... دڵنیایی هەڵبژێرە... NEBRAS ALHAQ هەڵبژێرە.",
+        hero_btn: "ئێستا داوا بکە",
+        services_title: "خزمەتگوزارییەکانمان",
+        syria_title: "🚛 سوریا", syria_desc: "قامیشلۆ - ڕەققە - حەسەکە - هەموو پارێزگاکان",
+        iraq_title: "🚛 عێراق", iraq_desc: "هەولێر - بەغدا - مووسڵ - بەسرە - هەموو پارێزگاکان",
+        iran_title: "🚛 ئێران", iran_desc: "تاران - تەبرێز - مەشهەد - هەموو پارێزگاکان",
+        quote_title: "داواکردنی نرخی بارکردن",
+        form_name: "ناو", form_phone: "ژمارەی مۆبایل", form_from: "لە کوێوە", form_to: "بۆ کوێ", form_material: "جۆری کاڵا", form_qty: "بڕ / کێش", form_notes: "تێبینی / وردەکارییەکانی بار", form_submit: "ناردن",
+        contact_title: "پەیوەندیمان پێوە بکەن"
+    },
+    ku: { 
+        nav_services: "Xizmetên Me", nav_quote: "Daxwaza Barkirinê", nav_contact: "Têkilî",
+        hero_title: "NEBRAS ALHAQ - Ya Herî Bilez",
+        hero_desc: "Bi NEBRAS ALHAQ re, barkirina di navbera Iraq, Sûriye û Îranê de bileztir, hêsantir û ewletir e. Em xizmetên veguhestinê yên giştgîr pêşkêşî kes û pargîdaniyan dikin, ji wergirtina barê we ji cihê we heta radestkirina wê ya rast û di dema xwe de. Lezê hilbijêrin... Ewlehiyê hilbijêrin... NEBRAS ALHAQ hilbijêrin.",
+        hero_btn: "Niha Daxwaz Bike",
+        services_title: "Xizmetên Me",
+        syria_title: "🚛 Sûriye", syria_desc: "Qamişlo - Reqa - Hesekê - Hemû parêzgeh",
+        iraq_title: "🚛 Iraq", iraq_desc: "Hewlêr - Bexda - Mûsil - Besra - Hemû parêzgeh",
+        iran_title: "🚛 Îran", iran_desc: "Tehran - Tebrîz - Meşhed - Hemû parêzgeh",
+        quote_title: "Daxwaza Nirxê Barkirinê",
+        form_name: "Nav", form_phone: "Hejmara Telefonê", form_from: "Ji Kuderê", form_to: "Ji Bo Kuderê", form_material: "Cureyê Kelûpelan", form_qty: "Mîqdar / Giranî", form_notes: "Têbinî / Hûrguliyên Barê", form_submit: "Bişîne",
+        contact_title: "Bi Me Re Têkilî Daynin"
+    }
+};
+
+let currentLang = 'ar';
+
+function changeLang(lang) {
+    currentLang = lang;
+    const htmlTag = document.documentElement;
+    const switcherContainer = document.getElementById('langSwitcherContainer');
+
+    if(lang === 'ar' || lang === 'ckb') {
+        htmlTag.setAttribute('dir', 'rtl');
+        htmlTag.setAttribute('lang', lang);
+        switcherContainer.style.right = '20px';
+        switcherContainer.style.left = 'auto';
+    } else {
+        htmlTag.setAttribute('dir', 'ltr');
+        htmlTag.setAttribute('lang', lang);
+        switcherContainer.style.left = '20px';
+        switcherContainer.style.right = 'auto';
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if(translations[lang][key]) {
+            el.innerText = translations[lang][key];
+        }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if(translations[lang][key]) {
+            el.setAttribute('placeholder', translations[lang][key]);
+        }
+    });
+}
+
+// --- Basic Functions ---
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function toggle(el){
+    let d = el.querySelector('.details');
+    d.style.display = d.style.display === 'block' ? 'none' : 'block';
+}
+
+function sendWhatsApp(e){
+    e.preventDefault();
+
+    let name = document.getElementById('name').value;
+    let phone = document.getElementById('phone').value;
+    let inField = document.getElementById('in').value;      
+    let forField = document.getElementById('for').value;    
+    let material = document.getElementById('material').value;
+    let quantity = document.getElementById('quantity').value;
+    let details = document.getElementById('details').value;
+
+    let msg=`طلب شحن:%0Aالاسم: ${name}%0Aالهاتف: ${phone}%0Aمن: ${inField}%0Aالى: ${forField}%0Aالمادة: ${material}%0Aالكمية: ${quantity}%0Aتفاصيل: ${details}`;
+
+    window.open(`https://wa.me/9647510331639?text=${msg}`,'_blank');
+}
+</script>
+
+</body>
+</html>
